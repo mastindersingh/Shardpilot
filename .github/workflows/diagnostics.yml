@@ -1,0 +1,31 @@
+name: ShardPilot diagnostics (synthetic demo)
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  diagnostic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test the diagnostic engine
+        run: python -m unittest discover -s tests -v
+      - name: Generate synthetic report
+        run: python src/shardpilot.py --snapshot examples/synthetic.json --output reports/demo
+      - name: Publish demo report artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: shardpilot-synthetic-assessment
+          path: reports/demo/
+          if-no-files-found: error
+          retention-days: 7

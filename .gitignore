@@ -1,0 +1,11 @@
+.env
+*.key
+__pycache__/
+reports/runs/
+reports/latest/
+*.pem
+*.p12
+*.log
+.env.*
+reports/
+!reports/demo/
