@@ -1,4 +1,4 @@
-# ShardPilot — Elasticsearch diagnostics
+# ShardPilot — Elastic migration and diagnostics
 Independent educational, read-only technical prototype; no affiliation with Elastic or any employer. No live sales, customer data, billing or production changes enabled.
 
 Public educational demo: https://shardpilot-private-demo.diligentaster10.chatgpt.site
@@ -10,6 +10,13 @@ python3 -m unittest discover -s tests -v
 python3 src/shardpilot.py --snapshot examples/synthetic.json --output reports/demo
 ```
 Open reports/demo/assessment.md. The synthetic data is entirely invented.
+
+## Migration assessments
+Assess consolidation opportunities from BigPanda, Tripwire, Dynatrace and Splunk using scoped capability checks and a transparent cost scenario. This is not a live converter or a parity guarantee.
+```bash
+python3 src/migration_assessment.py --scenario examples/migration_scenario.json --output reports/demo/migration-scenario.json
+```
+See docs/migration-playbook.md for discovery, gap analysis, lab, parallel run, approval and post-cutover review.
 
 ## Create your private GitHub repo
 Review the files and ensure you can lawfully publish/operate them. Install Git, GitHub CLI (https://cli.github.com/) and Python. From this extracted folder, run in Bash or Git Bash:

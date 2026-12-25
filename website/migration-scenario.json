@@ -1,0 +1,21 @@
+{
+  "product": "BigPanda",
+  "currency": "USD",
+  "legacy_monthly": 20000,
+  "target_monthly": 11000,
+  "migration_one_time": 35000,
+  "dual_run_months": 2,
+  "steady_state_monthly_savings": 9000,
+  "annualized_steady_state_savings": 108000,
+  "first_year_net_savings": 33000,
+  "break_even_months_from_start": 8.33,
+  "candidate_design": "Elastic ingest pipelines, ECS-aligned events, enrichment and alerting; custom correlation/state logic and ticket routing",
+  "validation_checks": [
+    "Inventory event sources, tags, deduplication keys and incident lifecycles",
+    "Replay alerts; compare deduplication, grouping, reopen behavior and false positives",
+    "Validate routing, ticket synchronization, maintenance suppression and operator workflow",
+    "Measure missed/duplicate incidents, alert latency, ingestion load and cost"
+  ],
+  "gap": "Incident-level correlation and topology-based grouping are not automatically reproduced by Elastic alerting. Design and implement required logic.",
+  "disclaimer": "Scenario only; not a quote, migration tool, verified savings or product parity. Target cost must include Elastic licensing, hosting, storage, labor, integrations and residual legacy costs."
+}

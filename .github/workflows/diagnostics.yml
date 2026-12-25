@@ -22,6 +22,8 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Generate synthetic report
         run: python src/shardpilot.py --snapshot examples/synthetic.json --output reports/demo
+      - name: Generate migration cost scenario
+        run: python src/migration_assessment.py --scenario examples/migration_scenario.json --output reports/demo/migration-scenario.json
       - name: Publish demo report artifact
         uses: actions/upload-artifact@v4
         with:
