@@ -1,0 +1,35 @@
+name: ShardPilot Home Lab tests
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'ShardPilot-Home-Lab/**'
+      - 'rca-lab/**'
+      - '.github/workflows/home-lab.yml'
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test offline home lab
+        working-directory: ShardPilot-Home-Lab
+        run: python -m unittest discover -s tests -v
+      - name: Test RCA fixture
+        working-directory: rca-lab
+        run: python -m unittest discover -s tests -v
+      - name: Generate local RCA sample
+        working-directory: rca-lab
+        run: python src/rca_demo.py --case examples/checkout_timeout.json --out reports/demo
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shardpilot-synthetic-rca
+          path: rca-lab/reports/demo/
+          retention-days: 7

@@ -1,0 +1,26 @@
+digraph Architecture {
+  graph [rankdir=TB, bgcolor="#F3F7FC", fontname="DejaVu Sans", fontcolor="#172B4D", label="SHARDPILOT  |  AI-SRE incident investigation\nProposed architecture · Elastic 8.x · Synthetic proof of concept", labelloc=t, fontsize=25, pad=0.4,nodesep=.35,ranksep=.6, compound=true];
+  node [shape=box, style="rounded,filled", color="#CAD8E8", fillcolor="white", fontname="DejaVu Sans", fontsize=12, fontcolor="#172B4D", margin=".17,.12"];
+  edge [color="#6584A5", penwidth=1.6, arrowsize=.8, fontname="DejaVu Sans", fontsize=10, fontcolor="#334E68"];
+  subgraph cluster_sources { label="01  TELEMETRY · existing collection"; fontsize=16; color="#CAD8E8"; style="rounded,filled"; fillcolor="#EAF1F8";
+    { rank=same; logs [label="Elastic Agent\nLogs / infra metrics"]; apm [label="APM / OpenTelemetry\nTraces / app metrics"]; syn [label="Synthetics\nUser journeys"]; changes [label="CI/CD / CMDB\nChanges / ownership"]; }
+  }
+  es [label="ELASTICSEARCH 8.x\nExisting data streams · service + environment + time", fillcolor="#D7E9FD", color="#4C89C6", penwidth=2];
+  alert [label="Kibana alerts / Watcher\nScope + deduplication key", fillcolor="#FFF2CE", color="#D5AA42"];
+  subgraph cluster_engine { label="02  CENTRAL INVESTIGATION SERVICE · one runtime, many applications"; fontsize=16; color="#87BFC0";style="rounded,filled";fillcolor="#E6F5F3";
+    router [label="Application context + policy\nCI / owner / region / time / allowed sources", fillcolor="#C6E9E4",color="#4C9A92"];
+    { rank=same; l [label="Logs\nError patterns"]; m [label="Metrics\nBaseline deltas"]; t [label="Traces\nDependencies"]; s [label="Synthetics\nAvailability"]; c [label="Changes\nRecent deployments"]; }
+    facts [label="Evidence bundle\nReferences + timestamps + missing signals", fillcolor="#D3EEE8",color="#4C9A92"];
+    reasoning [label="RCA investigator\nRules first · optional approved LLM / MCP\nTest hypotheses; report uncertainty", fillcolor="#D3EEE8",color="#4C9A92"];
+    report [label="Auditable report\nLikely cause · impact · checks · evidence · next steps"];
+  }
+  snow [label="03  SERVICENOW\nCreate / update incident · work notes / attachment\nCritical incidents opened immediately", fillcolor="#DDEAFB",color="#4C89C6",penwidth=2];
+  guard [label="CONTROL PLANE\nRead-only keys · allowlisted queries · redaction\nTimeouts · rate limits · human approval for fixes", style="rounded,dashed,filled", fillcolor="#FFFFFF",color="#7C8CA0"];
+  logs -> es; apm -> es; syn -> es; changes -> es;
+  es -> alert; alert -> router;
+  router -> {l m t s c};
+  {l m t s c} -> facts;
+  facts -> reasoning -> report -> snow;
+  alert -> snow [label="P1 fast path", color="#D48B35", style=dashed, constraint=false];
+  guard -> reasoning [style=dashed,arrowhead=none,constraint=false];
+}

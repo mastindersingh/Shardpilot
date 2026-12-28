@@ -1,0 +1,15 @@
+{
+  "case_id": "DEMO-001", "service": "checkout-api", "environment": "lab", "region": "us-central",
+  "incident_time": "2026-12-01T12:05:00Z",
+  "baseline": {"p95_ms": 220, "error_pct": 0.2, "pool_wait_ms": 12, "pool_limit": 100},
+  "current": {"p95_ms": 4100, "error_pct": 18.5, "pool_wait_ms": 3800, "pool_limit": 10, "cpu_pct": 38, "memory_pct": 54},
+  "signals": [
+    {"id":"syn-01","type":"synthetic","time":"2026-12-01T12:05:00Z","status":"failed","step":"submit checkout"},
+    {"id":"trace-01","type":"trace","time":"2026-12-01T12:05:02Z","dependency":"orders-db","duration_ms":3900,"total_ms":4100,"outcome":"failure"},
+    {"id":"log-01","type":"log","time":"2026-12-01T12:05:02Z","service":"checkout-api","message":"Connection pool acquisition timed out","trace_id":"demo-trace-001"},
+    {"id":"change-01","type":"deployment","time":"2026-12-01T12:00:00Z","field":"db.pool.max","old":100,"new":10},
+    {"id":"metric-01","type":"metric","time":"2026-12-01T12:05:00Z","description":"Pool wait p95 3800ms; CPU 38%; memory 54%"}
+  ],
+  "labels":{"expected_hypothesis":"database_pool_exhaustion","expected_status":"supported_likely","expected_priority":"P1"},
+  "notice":"Entirely synthetic data. No production records."
+}

@@ -1,0 +1,48 @@
+{
+  "case_id": "DEMO-001",
+  "service": "checkout-api",
+  "environment": "lab",
+  "region": "us-central",
+  "incident_time": "2026-12-01T12:05:00Z",
+  "priority": "P1",
+  "hypothesis": "database_pool_exhaustion",
+  "status": "supported_likely",
+  "checks": {
+    "synthetic_failure": true,
+    "dominant_database_trace": true,
+    "pool_timeout_log": true,
+    "recent_pool_config_change": true,
+    "pool_wait_spike": true,
+    "cpu_below_demo_threshold": true,
+    "memory_below_demo_threshold": true
+  },
+  "evidence_ids": [
+    "syn-01",
+    "trace-01",
+    "log-01",
+    "change-01",
+    "metric-01"
+  ],
+  "missing_evidence": [],
+  "notes": "Correlation is not proof; verify database connection limits and change history. CPU and memory thresholds are illustrative, not proof of normality.",
+  "next_steps": [
+    "Review the deployment and validate connection pool configuration against DB capacity",
+    "Use an approved change process for rollback; rerun checkout probes"
+  ],
+  "ticket_action": "Open critical incident immediately and enrich after investigation",
+  "baseline": {
+    "p95_ms": 220,
+    "error_pct": 0.2,
+    "pool_wait_ms": 12,
+    "pool_limit": 100
+  },
+  "current": {
+    "p95_ms": 4100,
+    "error_pct": 18.5,
+    "pool_wait_ms": 3800,
+    "pool_limit": 10,
+    "cpu_pct": 38,
+    "memory_pct": 54
+  },
+  "mode": "synthetic_offline_no_write"
+}

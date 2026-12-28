@@ -47,3 +47,17 @@ Optional ES_CA_FILE for approved CA. TLS certificate verification stays enabled.
 - .github/workflows: manual and automatic CI.
 - scripts: safe GitHub publishing helper.
 - docs: operating controls.
+
+## Home lab and AI SRE practice
+
+- [One-click Raspberry Pi / Codespaces home lab](ShardPilot-Home-Lab/README.md): local UI, synthetic fault injection, OpenTelemetry Collector config, optional test cloud destinations and ServiceNow PDI ticket preview/integration.
+- [RCA architecture and deterministic synthetic case study](rca-lab/README.md): evidence-linked checkout incident, offline tests and design diagram.
+
+Both labs are educational, use invented data and do not connect to anything unless you explicitly configure and enable integrations. Never commit private credentials or real incident data.
+
+Run the home lab in a private Codespaces port or on your Raspberry Pi:
+```bash
+cd ShardPilot-Home-Lab
+bash start.sh --no-browser
+```
+Open the forwarded private port 8080 in Codespaces, or http://127.0.0.1:8080 on your own device.

@@ -1,0 +1,6 @@
+{
+  "short_description": "P1 checkout-api synthetic diagnostic",
+  "description": "# ShardPilot synthetic RCA \u2014 DEMO-001\n\n**Offline example \u2014 no real incident created.**\n\nService: checkout-api | Environment: lab | Region: us-central\nPriority: P1 | Finding: database_pool_exhaustion | Status: supported_likely\n\n## Evidence checks\n| Check | Result |\n|---|---|\n| synthetic failure | Present |\n| dominant database trace | Present |\n| pool timeout log | Present |\n| recent pool config change | Present |\n| pool wait spike | Present |\n| cpu below demo threshold | Present |\n| memory below demo threshold | Present |\n\nEvidence IDs: syn-01, trace-01, log-01, change-01, metric-01\n\nMissing evidence: None in this fixture\n\n## Recommended actions\n- Review the deployment and validate connection pool configuration against DB capacity\n- Use an approved change process for rollback; rerun checkout probes\n\nCorrelation is not proof; verify database connection limits and change history. CPU and memory thresholds are illustrative, not proof of normality.\n\nOpen critical incident immediately and enrich after investigation\n",
+  "correlation_id": "demo:DEMO-001:lab",
+  "simulation_only": true
+}
